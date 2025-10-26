@@ -1,0 +1,221 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Luxury University Design System - Without Glass Effects */
+@layer base {
+  :root {
+    /* Core Colors */
+    --background: 0 0% 98%;
+    --foreground: 0 0% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 10%;
+    
+    /* Brand Colors */
+    --university-gold: 45 100% 50%; /* #FFBF00 */
+    --university-navy: 215 28% 17%; /* Navy blue from architecture */
+    --university-gray: 210 10% 35%; /* Steel gray */
+    --university-light: 0 0% 96%;
+    
+    /* Semantic Colors */
+    --primary: 45 100% 50%;
+    --primary-foreground: 0 0% 10%;
+    --secondary: 215 28% 17%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 210 10% 96%;
+    --muted-foreground: 0 0% 45%;
+    --accent: 45 100% 50%;
+    --accent-foreground: 0 0% 10%;
+    
+    /* Removed glass effect variables */
+    
+    /* Neumorphism */
+    --neuro-light: 0 0% 100%;
+    --neuro-dark: 210 10% 92%;
+    --neuro-shadow-1: 0 0% 85%;
+    --neuro-shadow-2: 0 0% 100%;
+    
+    /* Borders & Effects */
+    --border: 0 0% 90%;
+    --input: 0 0% 95%;
+    --ring: 45 100% 50%;
+    --radius: 0.75rem;
+    
+    /* Gradients */
+    --gradient-gold: linear-gradient(135deg, hsl(45 100% 55%), hsl(45 100% 45%));
+    --gradient-hero: linear-gradient(135deg, 
+      hsl(215 28% 17%), 
+      hsl(215 28% 25%));
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-background text-foreground font-inter antialiased;
+    font-weight: 300;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply tracking-tight;
+    font-weight: 600;
+  }
+  
+  p, span, div:not([class*="heading"]) {
+    @apply opacity-100;
+  }
+}
+
+@layer components {
+  /* Neumorphism Button Base */
+  .btn-neuro {
+    @apply relative px-8 py-4 rounded-2xl font-medium transition-all duration-300;
+    background: linear-gradient(145deg, hsl(var(--neuro-light)), hsl(var(--neuro-dark)));
+    box-shadow: 
+      8px 8px 16px hsl(var(--neuro-shadow-1)),
+      -8px -8px 16px hsl(var(--neuro-shadow-2));
+  }
+  
+  .btn-neuro:hover {
+    transform: translateY(-2px);
+    box-shadow: 
+      12px 12px 24px hsl(var(--neuro-shadow-1)),
+      -12px -12px 24px hsl(var(--neuro-shadow-2)),
+      0 0 30px hsl(var(--university-gold) / 0.3);
+  }
+  
+  .btn-neuro:active {
+    transform: translateY(1px);
+    box-shadow: 
+      4px 4px 8px hsl(var(--neuro-shadow-1)),
+      -4px -4px 8px hsl(var(--neuro-shadow-2));
+  }
+  
+  /* Solid Card (replaced glass-card) */
+  .solid-card {
+    @apply relative rounded-2xl overflow-hidden;
+    background: hsl(var(--card));
+    box-shadow: 0 8px 24px hsla(0, 0%, 0%, 0.1);
+    border: 1px solid hsl(var(--border));
+  }
+  
+  /* Solid Navigation (replaced glass nav) */
+  .nav-luxury {
+    @apply relative;
+    background: hsl(var(--card));
+    border-bottom: 1px solid hsl(var(--border));
+  }
+  
+  /* Slideshow Animation */
+  .slide-enter {
+    @apply opacity-0 transform scale-105;
+  }
+  
+  .slide-enter-active {
+    @apply opacity-100 transform scale-100;
+    transition: opacity 1s ease-in-out, transform 1s ease-in-out;
+  }
+  
+  .slide-exit {
+    @apply opacity-100 transform scale-100;
+  }
+  
+  .slide-exit-active {
+    @apply opacity-0 transform scale-95;
+    transition: opacity 1s ease-in-out, transform 1s ease-in-out;
+  }
+  
+  /* Mobile Menu Animation */
+  .mobile-menu-enter {
+    @apply transform translate-x-full;
+  }
+  
+  .mobile-menu-enter-active {
+    @apply transform translate-x-0;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .mobile-menu-exit {
+    @apply transform translate-x-0;
+  }
+  
+  .mobile-menu-exit-active {
+    @apply transform translate-x-full;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* Animated Logo Overlay Animations */
+  @keyframes spin-slow {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes spin-reverse {
+    from {
+      transform: rotate(360deg);
+    }
+    to {
+      transform: rotate(0deg);
+    }
+  }
+
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  .animate-spin-slow {
+    animation: spin-slow 8s linear infinite;
+  }
+
+  .animate-spin-reverse {
+    animation: spin-reverse 6s linear infinite;
+  }
+
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  /* Fade in animation for page elements */
+  .animate-fade-in {
+    animation: fadeIn 1s ease-in-out;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Slide up animation */
+  .animate-slide-up {
+    animation: slideUp 0.8s ease-out forwards;
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  @keyframes slideUp {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
